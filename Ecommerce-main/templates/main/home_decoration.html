@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home Decoration - Transform Your Home, Elevate Your Life{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative">
+    <div class="container-fluid px-0">
+        <div class="row g-0 align-items-center" style="min-height: 500px; background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 600\"><rect fill=\"%23f8f9fa\" width=\"1200\" height=\"600\"/><circle fill=\"%23e9ecef\" cx=\"300\" cy=\"150\" r=\"50\"/><circle fill=\"%23dee2e6\" cx=\"900\" cy=\"400\" r=\"80\"/><rect fill=\"%23ced4da\" x=\"100\" y=\"300\" width=\"200\" height=\"150\" rx=\"10\"/></svg>'); background-size: cover; background-position: center;">
+            <div class="col-lg-6 p-5">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4" style="color: #2c3e50;">Transform Your Home, Elevate Your Life</h1>
+                    <p class="lead mb-4" style="color: #6c757d;">
+                        Discover exquisite home decor that reflects your unique style and creates spaces 
+                        that inspire and comfort you every day.
+                    </p>
+                    <a href="#shop-categories" class="btn btn-primary btn-lg px-5 py-3">Shop Collections</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image position-relative">
+                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 500px;">
+                        <i class="fas fa-home fa-5x text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Shop By Category Section -->
+<section class="py-5" id="shop-categories">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Shop By Category</h2>
+            <p class="text-muted">Find the perfect pieces for every room in your home</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Category Grid - 2x3 layout -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-couch fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Furniture</h5>
+                            <p class="text-muted small">Stylish and comfortable furniture</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-lightbulb fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Lighting</h5>
+                            <p class="text-muted small">Beautiful lighting solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-cut fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Textiles</h5>
+                            <p class="text-muted small">Soft furnishings and fabrics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-palette fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Wall Art</h5>
+                            <p class="text-muted small">Artwork and wall decorations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-utensils fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Kitchenware</h5>
+                            <p class="text-muted small">Kitchen essentials and accessories</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-seedling fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Outdoor Living</h5>
+                            <p class="text-muted small">Garden and patio decor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Curated Collections & Special Offers Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Curated Collections & Special Offers</h2>
+            <p class="text-muted">Handpicked items and exclusive deals for your home</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Collection Cards - 2x2 layout -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <span class="badge bg-danger mb-2">25% Off</span>
+                                <h4 class="fw-bold mb-2">Modern Bliss</h4>
+                                <p class="text-muted mb-3">Discover our trending and stylish contemporary home decor collection.</p>
+                                <a href="#" class="btn btn-primary">Shop Collection</a>
+                            </div>
+                            <div class="col-4 text-center">
+                                <i class="fas fa-home fa-4x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h4 class="fw-bold mb-2">Artful Accents</h4>
+                                <p class="text-muted mb-3">Find the perfect pieces to add character and charm to your home.</p>
+                                <a href="#" class="btn btn-primary">Explore Items</a>
+                            </div>
+                            <div class="col-4 text-center">
+                                <i class="fas fa-palette fa-4x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h4 class="fw-bold mb-2">Kitchen & Dining Delights</h4>
+                                <p class="text-muted mb-3">Elevate your culinary space with functional and beautiful pieces.</p>
+                                <a href="#" class="btn btn-primary">View Collection</a>
+                            </div>
+                            <div class="col-4 text-center">
+                                <i class="fas fa-utensils fa-4x text-info"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <span class="badge bg-success mb-2">30% Off</span>
+                                <h4 class="fw-bold mb-2">Treasures</h4>
+                                <p class="text-muted mb-3">Discover unique vintage and antique pieces for your home.</p>
+                                <a href="#" class="btn btn-primary">Browse Vintage</a>
+                            </div>
+                            <div class="col-4 text-center">
+                                <i class="fas fa-gem fa-4x text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h4 class="fw-bold mb-2">Outdoor Oasis</h4>
+                                <p class="text-muted mb-3">Create your perfect outdoor living space with our garden collection.</p>
+                                <a href="#" class="btn btn-primary">Explore Outdoor</a>
+                            </div>
+                            <div class="col-4 text-center">
+                                <i class="fas fa-seedling fa-4x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stay Updated Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Stay Updated</h2>
+            <p class="text-muted">Subscribe to our newsletter for early sales, new arrivals, and design inspiration straight to your inbox.</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Enter your email">
+                    <button class="btn btn-primary" type="button">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.category-hover:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+.category-icon i {
+    transition: all 0.3s ease;
+}
+
+.category-card:hover .category-icon i {
+    transform: scale(1.1);
+    color: #007bff !important;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    transition: all 0.3s ease;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,346 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Men's Fashion - Beyond Trends: The Modern Man's Collection{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative">
+    <div class="container-fluid px-0">
+        <div class="row g-0 align-items-center" style="min-height: 500px;">
+            <div class="col-lg-6 p-5">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4" style="color: #2c3e50;">Beyond Trends: The Modern Man's Collection</h1>
+                    <p class="lead mb-4" style="color: #6c757d;">
+                        Discover timeless pieces and contemporary styles designed 
+                        for every aspect of your lifestyle with 
+                        quality, comfort, and unmatched sophistication.
+                    </p>
+                    <a href="#shop-categories" class="btn btn-primary btn-lg px-5 py-3">Shop Collection</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image position-relative">
+                    <div class="w-100 d-flex align-items-center justify-content-center" 
+                         style="height: 500px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                        <div class="text-center">
+                            <i class="fas fa-male" style="font-size: 8rem; color: #6c757d; opacity: 0.3;"></i>
+                            <p class="mt-3 text-muted">Modern Man's Style</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Shop by Category Section -->
+<section id="shop-categories" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Shop by Category</h2>
+            <p class="text-muted">Explore our diverse range of men's fashion</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for category in men_categories %}
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <a href="{% url 'products:category_detail' category.slug %}" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm h-100 category-hover">
+                            <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                                {% if category.image %}
+                                    <img src="{{ category.image.url }}" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="{{ category.name }}">
+                                {% else %}
+                                    <div class="bg-gradient d-flex align-items-center justify-content-center h-100" 
+                                         style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+                                        <div class="text-center text-white">
+                                            {% if "Shirt" in category.name %}
+                                                <i class="fas fa-tshirt fa-3x mb-2"></i>
+                                            {% elif "Suit" in category.name %}
+                                                <i class="fas fa-user-tie fa-3x mb-2"></i>
+                                            {% elif "Casual" in category.name %}
+                                                <i class="fas fa-vest fa-3x mb-2"></i>
+                                            {% else %}
+                                                <i class="fas fa-male fa-3x mb-2"></i>
+                                            {% endif %}
+                                            <p class="mb-0 small">{{ category.name }}</p>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="card-body text-center py-3">
+                                <h5 class="card-title text-dark mb-2">{{ category.name }}</h5>
+                                <p class="text-primary mb-0">Explore Collection</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default categories if none exist -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-gradient d-flex align-items-center justify-content-center h-100" 
+                             style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+                            <div class="text-center text-white">
+                                <i class="fas fa-tshirt fa-3x mb-2"></i>
+                                <p class="mb-0 small">Shirts</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center py-3">
+                        <h5 class="card-title mb-2">Men's Shirts</h5>
+                        <p class="text-primary mb-0">Explore Collection</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-gradient d-flex align-items-center justify-content-center h-100" 
+                             style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                            <div class="text-center text-white">
+                                <i class="fas fa-user-tie fa-3x mb-2"></i>
+                                <p class="mb-0 small">Suits</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center py-3">
+                        <h5 class="card-title mb-2">Men's Suits</h5>
+                        <p class="text-primary mb-0">Explore Collection</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-gradient d-flex align-items-center justify-content-center h-100" 
+                             style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
+                            <div class="text-center text-white">
+                                <i class="fas fa-vest fa-3x mb-2"></i>
+                                <p class="mb-0 small">Casual</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center py-3">
+                        <h5 class="card-title mb-2">Men's Casual</h5>
+                        <p class="text-primary mb-0">Explore Collection</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- New Arrivals: Autumn Collection Banner -->
+<section class="py-5" style="background: linear-gradient(135deg, #8b7355 0%, #6d5a47 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="text-center text-lg-start">
+                    <h2 class="display-5 fw-bold mb-3 text-white">New Arrivals: Autumn Collection</h2>
+                    <p class="lead mb-4 text-white">
+                        Embrace the season with fresh designs and cozy fabrics. Explore our latest 
+                        styles for a perfect autumn wardrobe.
+                    </p>
+                    <a href="{% url 'products:product_list' %}?category=mens-shirts" class="btn btn-light btn-lg px-5">Shop New Arrivals</a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="autumn-icon">
+                    <i class="fas fa-leaf" style="font-size: 6rem; color: #f39c12; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Exclusive Offers Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Exclusive Offers Just For You</h2>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Limited Time Deal -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+                    <div class="card-body text-center py-5 text-white">
+                        <h3 class="fw-bold mb-3">Limited Time Deal: 30% Off All Jeans</h3>
+                        <p class="mb-4">Upgrade your denim game with 
+                        our premium collection. Durable, 
+                        stylish, and comfortable.</p>
+                        <a href="{% url 'products:product_list' %}" class="btn btn-light btn-lg px-5">Shop Jeans</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seasonal Sale -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                    <div class="card-body text-center py-5 text-white">
+                        <h3 class="fw-bold mb-3">Seasonal Sale: Up to 40% Off</h3>
+                        <p class="mb-4">Don't miss out on incredible 
+                        savings across our entire collection. 
+                        Perfect for a wardrobe refresh.</p>
+                        <a href="{% url 'products:product_list' %}" class="btn btn-light btn-lg px-5">View All Deals</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Collections Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Featured Collections</h2>
+            <p class="text-muted">Curated styles for the modern gentleman</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Summer Essentials -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+                    <div class="card-body text-center py-5 text-white">
+                        <i class="fas fa-sun fa-3x mb-3"></i>
+                        <h4 class="fw-bold mb-3">Summer Essentials</h4>
+                        <p class="mb-4">Lightweight fabrics and breathable designs 
+                        for the warm weather ahead.</p>
+                        <a href="{% url 'products:product_list' %}" class="btn btn-light">Shop Summer</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Work & Formal -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);">
+                    <div class="card-body text-center py-5 text-white">
+                        <i class="fas fa-briefcase fa-3x mb-3"></i>
+                        <h4 class="fw-bold mb-3">Work & Formal</h4>
+                        <p class="mb-4">Professional attire that commands respect 
+                        and confidence in any business setting.</p>
+                        <a href="{% url 'products:product_list' %}" class="btn btn-light">Shop Formal</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Your Style, Curated -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
+                    <div class="card-body text-center py-5 text-white">
+                        <i class="fas fa-star fa-3x mb-3"></i>
+                        <h4 class="fw-bold mb-3">Your Style, Curated</h4>
+                        <p class="mb-4">Personal looks that bring together timeless and 
+                        contemporary for a refined style experience.</p>
+                        <a href="{% url 'products:product_list' %}" class="btn btn-light">Discover</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- New Arrivals Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">New Arrivals Handpicked For You</h2>
+            <p class="text-muted">Fresh styles that define modern masculinity</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for product in new_arrivals %}
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <a href="{% url 'products:product_detail' product.slug %}" class="text-decoration-none">
+                        <div class="card-img-wrapper" style="height: 250px; overflow: hidden;">
+                            {% if product.images.first %}
+                                <img src="{{ product.images.first.image.url }}" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="{{ product.name }}">
+                            {% else %}
+                                <div class="bg-light d-flex align-items-center justify-content-center h-100">
+                                    <i class="fas fa-image fa-3x text-muted"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-dark mb-2">{{ product.name }}</h6>
+                            <p class="text-muted small mb-2">{{ product.short_description|default:product.description|truncatewords:8 }}</p>
+                            <div class="price-section">
+                                {% if product.original_price %}
+                                    <span class="text-muted text-decoration-line-through small">${{ product.original_price }}</span>
+                                    <span class="text-primary fw-bold ms-2">${{ product.price }}</span>
+                                {% else %}
+                                    <span class="text-primary fw-bold">${{ product.price }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">New arrivals coming soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center text-white">
+                <h3 class="fw-bold mb-3">Ready to Elevate Your Style?</h3>
+                <p class="mb-4">Subscribe to our newsletter for exclusive fashion tips, early access to sales, and style inspiration.</p>
+                <form class="d-flex justify-content-center gap-3 flex-wrap">
+                    <input type="email" class="form-control" placeholder="Enter your email address" style="max-width: 350px;">
+                    <button type="submit" class="btn btn-light px-4">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.category-hover:hover {
+    transform: translateY(-10px);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+.hero-content h1 {
+    line-height: 1.2;
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+@media (max-width: 768px) {
+    .hero-section .col-lg-6 {
+        padding: 2rem 1rem !important;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .display-5 {
+        font-size: 1.5rem;
+    }
+}
+</style>
+{% endblock %}

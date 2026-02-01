@@ -1,0 +1,79 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Environment variables
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Media files (uploaded by users)
+media/
+
+# Static files (collected)
+staticfiles/
+static_root/
+
+# Node modules (if using npm/yarn)
+node_modules/
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Migrations (optional - you might want to include these)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Local development files
+debug_cart_wishlist.html
+test_cart_wishlist.py
+CART_WISHLIST_*.md
+REDIRECT_FUNCTIONALITY_UPDATE.md

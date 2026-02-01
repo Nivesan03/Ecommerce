@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}Test CSRF Token{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>CSRF Token Test</h1>
+    
+    <div id="csrf-info" class="alert alert-info">
+        <h4>CSRF Token Information:</h4>
+        <p><strong>Meta Tag Token:</strong> <span id="meta-token"></span></p>
+        <p><strong>Cookie Token:</strong> <span id="cookie-token"></span></p>
+        <p><strong>Template Token:</strong> {{ csrf_token }}</p>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Test Cart</h3>
+            <button id="test-cart-btn" class="btn btn-primary" onclick="testCartFunction()">
+                Test Add to Cart
+            </button>
+            <div id="cart-result" class="mt-3"></div>
+        </div>
+        
+        <div class="col-md-6">
+            <h3>Test Wishlist</h3>
+            <button id="test-wishlist-btn" class="btn btn-danger" onclick="testWishlistFunction()">
+                Test Wishlist Toggle
+            </button>
+            <div id="wishlist-result" class="mt-3"></div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <h3>Debug Log</h3>
+        <div id="debug-log" class="border p-3" style="height: 300px; overflow-y: scroll; background-color: #f8f9fa;">
+        </div>
+    </div>
+</div>
+
+<script>
+// Debug logging function
+function debugLog(message) {
+    const logDiv = document.getElementById('debug-log');
+    const timestamp = new Date().toLocaleTimeString();
+    logDiv.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+    logDiv.scrollTop = logDiv.scrollHeight;
+    console.log(message);
+}
+
+// Get CSRF token from meta tag or cookie
+function getCookie(name) {
+    // First try to get from meta tag
+    if (name === 'csrftoken') {
+        const metaTag = document.querySelector('meta[name="csrf-token"]');
+        if (metaTag) {
+            return metaTag.getAttribute('content');
+        }
+    }
+    
+    // Fallback to cookie method
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Test cart function
+function testCartFunction() {
+    debugLog('Testing cart functionality...');
+    
+    const productId = 1; // Test with product ID 1
+    const csrfToken = getCookie('csrftoken');
+    
+    debugLog(`Using CSRF token: ${csrfToken ? csrfToken.substring(0, 10) + '...' : 'None'}`);
+    
+    fetch(`/cart/add/${productId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
+        },
+        body: JSON.stringify({
+            'quantity': 1
+        })
+    })
+    .then(response => {
+        debugLog(`Cart response status: ${response.status}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        debugLog(`Cart response: ${JSON.stringify(data)}`);
+        document.getElementById('cart-result').innerHTML = 
+            `<div class="alert alert-success">Success: ${JSON.stringify(data)}</div>`;
+    })
+    .catch(error => {
+        debugLog(`Cart error: ${error}`);
+        document.getElementById('cart-result').innerHTML = 
+            `<div class="alert alert-danger">Error: ${error}</div>`;
+    });
+}
+
+// Test wishlist function
+function testWishlistFunction() {
+    debugLog('Testing wishlist functionality...');
+    
+    const productId = 1; // Test with product ID 1
+    const csrfToken = getCookie('csrftoken');
+    
+    debugLog(`Using CSRF token: ${csrfToken ? csrfToken.substring(0, 10) + '...' : 'None'}`);
+    
+    fetch(`/wishlist/toggle/${productId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
+        }
+    })
+    .then(response => {
+        debugLog(`Wishlist response status: ${response.status}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        debugLog(`Wishlist response: ${JSON.stringify(data)}`);
+        document.getElementById('wishlist-result').innerHTML = 
+            `<div class="alert alert-success">Success: ${JSON.stringify(data)}</div>`;
+    })
+    .catch(error => {
+        debugLog(`Wishlist error: ${error}`);
+        document.getElementById('wishlist-result').innerHTML = 
+            `<div class="alert alert-danger">Error: ${error}</div>`;
+    });
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    // Display CSRF token info
+    const metaToken = document.querySelector('meta[name="csrf-token"]');
+    document.getElementById('meta-token').textContent = metaToken ? metaToken.getAttribute('content').substring(0, 20) + '...' : 'Not found';
+    
+    const cookieToken = getCookie('csrftoken');
+    document.getElementById('cookie-token').textContent = cookieToken ? cookieToken.substring(0, 20) + '...' : 'Not found';
+    
+    debugLog('Page loaded successfully');
+    debugLog(`Meta CSRF token: ${metaToken ? 'Found' : 'Not found'}`);
+    debugLog(`Cookie CSRF token: ${cookieToken ? 'Found' : 'Not found'}`);
+});
+</script>
+{% endblock %}

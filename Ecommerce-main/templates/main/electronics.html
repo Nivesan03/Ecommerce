@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Electronics - Next-Gen Audio & Tech{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative">
+    <div class="container-fluid px-0">
+        <div class="row g-0 align-items-center" style="min-height: 500px;">
+            <div class="col-lg-6 p-5">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4" style="color: #2c3e50;">Discover Your Style</h1>
+                    <p class="lead mb-4" style="color: #6c757d;">
+                        Explore our premium collection of cutting-edge electronics designed 
+                        for the modern lifestyle with innovation, quality, and style.
+                    </p>
+                    <a href="#shop-categories" class="btn btn-primary btn-lg px-5 py-3">Shop Collections</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image position-relative">
+                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 500px;">
+                        <i class="fas fa-headphones fa-5x text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Next-Gen Audio Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="text-center text-lg-start">
+                    <h2 class="display-5 fw-bold mb-3" style="color: #2c3e50;">Next-Gen Audio</h2>
+                    <p class="lead mb-4" style="color: #6c757d;">
+                        Experience crystal-clear sound quality with our premium headphones 
+                        and audio devices designed for audiophiles.
+                    </p>
+                    <a href="{% url 'products:product_list' %}?category=electronics-audio" class="btn btn-primary btn-lg px-5">Shop Audio</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="bg-white rounded shadow-sm p-4">
+                    <i class="fas fa-headphones fa-5x text-primary mb-3"></i>
+                    <h5>Premium Sound Quality</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Electronics Categories Section -->
+<section class="py-5" id="shop-categories">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Explore Our Electronics Categories</h2>
+            <p class="text-muted">Discover the latest in technology and innovation</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Category Grid - 2x3 layout -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-headphones fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Audio</h5>
+                            <p class="text-muted small">Premium headphones and speakers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-mobile-alt fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Phones</h5>
+                            <p class="text-muted small">Latest smartphones and accessories</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-laptop fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Laptops</h5>
+                            <p class="text-muted small">High-performance computing devices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-tv fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">TVs</h5>
+                            <p class="text-muted small">Smart TVs and entertainment systems</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-gamepad fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Gaming</h5>
+                            <p class="text-muted small">Gaming consoles and accessories</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card h-100">
+                    <div class="card border-0 shadow-sm h-100 category-hover">
+                        <div class="card-body text-center py-5">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-camera fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Cameras</h5>
+                            <p class="text-muted small">Professional photography equipment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Top Picks: Must-Have Gadgets Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Top Picks: Must-Have Gadgets</h2>
+            <p class="text-muted">Discover the latest trending electronics</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Product Grid - 2x4 layout -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-dark d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-headphones fa-3x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title mb-2">Wireless Noise-Cancelling Headphones</h6>
+                        <p class="text-primary fw-bold mb-2">$299.99</p>
+                        <a href="#" class="btn btn-primary btn-sm">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-dark d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-tablet-alt fa-3x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title mb-2">Ultra-Thin Tablet Pro</h6>
+                        <p class="text-primary fw-bold mb-2">$799.99</p>
+                        <a href="#" class="btn btn-primary btn-sm">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-dark d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-laptop fa-3x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title mb-2">High-Performance Gaming Laptop</h6>
+                        <p class="text-primary fw-bold mb-2">$1,299.99</p>
+                        <a href="#" class="btn btn-primary btn-sm">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-dark d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-watch fa-3x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title mb-2">Smartwatch with Health Tracking</h6>
+                        <p class="text-primary fw-bold mb-2">$399.99</p>
+                        <a href="#" class="btn btn-primary btn-sm">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-dark d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-speaker fa-3x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title mb-2">Smart Home Speaker</h6>
+                        <p class="text-primary fw-bold mb-2">$149.99</p>
+                        <a href="#" class="btn btn-primary btn-sm">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-dark d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-gamepad fa-3x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title mb-2">Wireless Gaming Controller</h6>
+                        <p class="text-primary fw-bold mb-2">$79.99</p>
+                        <a href="#" class="btn btn-primary btn-sm">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-dark d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-camera fa-3x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title mb-2">4K Action Camera</h6>
+                        <p class="text-primary fw-bold mb-2">$249.99</p>
+                        <a href="#" class="btn btn-primary btn-sm">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="card-img-wrapper" style="height: 200px; overflow: hidden;">
+                        <div class="bg-dark d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-mobile-alt fa-3x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title mb-2">Flagship Smartphone</h6>
+                        <p class="text-primary fw-bold mb-2">$999.99</p>
+                        <a href="#" class="btn btn-primary btn-sm">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Limited Time Offer Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);">
+    <div class="container">
+        <div class="text-center text-white">
+            <h2 class="display-5 fw-bold mb-3">Limited Time Offer: Up to 50% Off!</h2>
+            <p class="lead mb-4">
+                Don't miss out on incredible deals on premium electronics. 
+                Limited stock available - shop now before it's too late!
+            </p>
+            <a href="{% url 'products:product_list' %}" class="btn btn-light btn-lg px-5">Shop Deals</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.category-hover:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    transition: all 0.3s ease;
+}
+
+.category-icon i {
+    transition: all 0.3s ease;
+}
+
+.category-card:hover .category-icon i {
+    transform: scale(1.1);
+    color: #007bff !important;
+}
+</style>
+{% endblock %}

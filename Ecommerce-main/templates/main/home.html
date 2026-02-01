@@ -1,0 +1,353 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}flexy - Discover Your Style{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative">
+    <div class="hero-image">
+        <div class="w-100 d-flex align-items-center justify-content-center" style="height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="text-center text-white">
+                <h1 class="h4 fw-bold mb-1">Discover Your Style</h1>
+                <p class="mb-2 small">Explore our beautiful collection of fashion and lifestyle products.</p>
+                <a href="{% url 'products:product_list' %}" class="btn btn-primary btn-sm px-3 py-1">Shop Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Collections Carousel -->
+<section class="py-3">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h3 class="fw-bold">Featured Collections</h3>
+            <p class="text-muted small">Discover our latest fashion trends and exclusive offers</p>
+        </div>
+
+        <!-- Carousel -->
+        <div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#featuredCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            </div>
+
+            <div class="carousel-inner rounded-3 shadow-lg">
+                <!-- Winter Collection Slide -->
+                <div class="carousel-item active">
+                    <div class="row g-0 align-items-center" style="min-height: 180px;">
+                        <div class="col-lg-6">
+                            <div class="carousel-content p-2">
+                                <div class="badge bg-primary mb-2 small">Winter Collection</div>
+                                <h5 class="fw-bold mb-1" style="color: #2c3e50;">NOW</h5>
+                                <p class="mb-2 small" style="color: #6c757d; font-size: 0.75rem;">
+                                    Discover the latest winter fashion trends with our curated collection.
+                                </p>
+                                <div class="d-flex gap-1">
+                                    <a href="{% url 'main:women_fashion' %}" class="btn btn-primary btn-sm px-2 py-1 small">Shop Women</a>
+                                    <a href="{% url 'main:men_fashion' %}" class="btn btn-outline-primary btn-sm px-2 py-1 small">Shop Men</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="carousel-image position-relative">
+                                <div class="w-100 d-flex align-items-center justify-content-center"
+                                     style="height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'); background-size: cover; background-position: center; background-blend-mode: overlay; position: relative; overflow: hidden; border-radius: 0.5rem;">
+                                    <!-- Fashion models illustration -->
+                                    <div class="position-absolute" style="top: 10px; left: 15px; color: #ff6b35; font-size: 0.7rem; font-weight: 600; font-style: italic; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                                        winter COLLECTION
+                                    </div>
+                                    <div class="text-center text-white" style="font-size: 3rem; font-weight: 900; letter-spacing: -0.05em; line-height: 0.8; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                                        NOW
+                                    </div>
+                                    <div class="position-absolute" style="bottom: 10px; right: 15px; color: white; font-size: 0.6rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                                        www.vovfashion.com
+                                    </div>
+                                    <!-- Decorative elements -->
+                                    <div class="position-absolute" style="top: 20px; right: 20px; color: rgba(255,255,255,0.3);">
+                                        <i class="fas fa-tshirt fa-lg"></i>
+                                    </div>
+                                    <div class="position-absolute" style="bottom: 30px; left: 20px; color: rgba(255,255,255,0.3);">
+                                        <i class="fas fa-shoe-prints fa-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sale Slide -->
+                <div class="carousel-item">
+                    <div class="row g-0 align-items-center" style="min-height: 180px;">
+                        <div class="col-lg-6">
+                            <div class="carousel-content p-2">
+                                <div class="badge bg-danger mb-2 small">Limited Time Offer</div>
+                                <h5 class="fw-bold mb-1" style="color: #2c3e50;">SALE</h5>
+                                <h6 class="mb-2" style="color: #dc3545;">up to 50% OFF</h6>
+                                <p class="mb-2 small" style="color: #6c757d; font-size: 0.75rem;">
+                                    Plus an extra 10% with the code <strong class="text-danger">NYTREAT</strong>
+                                </p>
+                                <div class="d-flex gap-1">
+                                    <a href="{% url 'products:product_list' %}?sale=true" class="btn btn-danger btn-sm px-2 py-1 small">SHOP BY ITEM</a>
+                                    <a href="{% url 'products:product_list' %}?discount=true" class="btn btn-outline-danger btn-sm px-2 py-1 small">SHOP BY DISCOUNT</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="carousel-image position-relative">
+                                <div class="w-100 d-flex align-items-center justify-content-center"
+                                     style="height: 180px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'); background-size: cover; background-position: center; background-blend-mode: overlay; position: relative; border-radius: 0.5rem;">
+                                    <!-- Sale fashion models -->
+                                    <div class="text-center">
+                                        <div style="font-size: 2.5rem; font-weight: 900; color: #2c3e50; line-height: 0.8; margin-bottom: 0.2rem; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
+                                            SALE
+                                        </div>
+                                        <div style="font-size: 0.8rem; color: #6c757d; margin-bottom: 0.3rem; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
+                                            up to
+                                        </div>
+                                        <div style="font-size: 1.8rem; font-weight: 900; color: #dc3545; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
+                                            50% OFF
+                                        </div>
+                                        <div style="font-size: 0.6rem; color: #6c757d; margin-top: 0.3rem; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
+                                            Plus an extra 10% with the code
+                                        </div>
+                                        <div style="font-size: 0.8rem; font-weight: 700; color: #2c3e50; margin-top: 0.2rem; padding: 0.2rem 0.5rem; background: rgba(255,255,255,0.95); border-radius: 0.3rem; display: inline-block; box-shadow: 0 1px 4px rgba(0,0,0,0.15);">
+                                            NYTREAT
+                                        </div>
+                                    </div>
+                                    <!-- Fashion models silhouettes -->
+                                    <div class="position-absolute" style="top: 10px; left: 15px; color: rgba(108,117,125,0.4);">
+                                        <i class="fas fa-female fa-lg"></i>
+                                    </div>
+                                    <div class="position-absolute" style="top: 10px; right: 15px; color: rgba(108,117,125,0.4);">
+                                        <i class="fas fa-male fa-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Category Navigation -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="{% url 'main:women_fashion' %}" class="btn btn-outline-primary btn-sm px-4 py-2">
+                        <i class="fas fa-female me-2"></i>Women's Fashion
+                    </a>
+                    <a href="{% url 'main:men_fashion' %}" class="btn btn-outline-primary btn-sm px-4 py-2">
+                        <i class="fas fa-male me-2"></i>Men's Fashion
+                    </a>
+                    <a href="{% url 'main:kids_fashion' %}" class="btn btn-outline-primary btn-sm px-4 py-2">
+                        <i class="fas fa-child me-2"></i>Kids & Baby
+                    </a>
+                    <a href="{% url 'main:skincare' %}" class="btn btn-outline-primary btn-sm px-4 py-2">
+                        <i class="fas fa-spa me-2"></i>Skincare
+                    </a>
+                    <a href="{% url 'main:home_decoration' %}" class="btn btn-outline-primary btn-sm px-4 py-2">
+                        <i class="fas fa-home me-2"></i>Home Decor
+                    </a>
+                    <a href="{% url 'main:electronics' %}" class="btn btn-outline-primary btn-sm px-4 py-2">
+                        <i class="fas fa-laptop me-2"></i>Electronics
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="py-3 bg-light">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h3 class="fw-bold">Featured Products</h3>
+        </div>
+        
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 product-card">
+                    <div class="position-relative">
+                        <a href="{% url 'products:product_detail' product.slug %}">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" class="card-img-top" style="height: 120px; object-fit: cover;" alt="{{ product.name }}">
+                            {% else %}
+                                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 120px;">
+                                    <i class="fas fa-image fa-lg text-muted"></i>
+                                </div>
+                            {% endif %}
+                        </a>
+                        {% if product.is_on_sale %}
+                            <span class="badge bg-danger position-absolute top-0 end-0 m-2">
+                                -{{ product.discount_percentage }}%
+                            </span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body py-1">
+                        <h6 class="card-title mb-1 small">
+                            <a href="{% url 'products:product_detail' product.slug %}" class="text-decoration-none text-dark">
+                                {{ product.name }}
+                            </a>
+                        </h6>
+                        <p class="text-muted mb-1" style="font-size: 0.75rem;">{{ product.short_description|truncatewords:6 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-bold text-primary small">${{ product.price }}</span>
+                                {% if product.original_price %}
+                                    <span class="text-muted text-decoration-line-through" style="font-size: 0.75rem;">${{ product.original_price }}</span>
+                                {% endif %}
+                            </div>
+                            <button class="btn btn-outline-primary btn-sm add-to-cart" data-product-id="{{ product.id }}" style="padding: 0.25rem 0.5rem;">
+                                <i class="fas fa-cart-plus" style="font-size: 0.75rem;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">No featured products available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Promotional Banners Section -->
+<section class="py-3">
+    <div class="container">
+        <div class="row g-3">
+            <!-- Limited Time Offer Banner -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100 promo-banner" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); color: #1976d2;">
+                    <div class="card-body text-center py-3">
+                        <h5 class="fw-bold mb-2" style="color: #1976d2;">Limited Time Offer!</h5>
+                        <p class="mb-3 small" style="color: #424242;">Get up to 50% off on selected items.<br>Don't miss out on these amazing deals!</p>
+                        <a href="{% url 'products:product_list' %}?sale=true" class="btn btn-primary btn-sm px-3">Shop Sale</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beauty & Wellness Week Banner -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100 promo-banner" style="background: linear-gradient(135deg, #f3e5f5, #e1bee7); color: #7b1fa2;">
+                    <div class="card-body text-center py-3">
+                        <h5 class="fw-bold mb-2" style="color: #7b1fa2;">Beauty & Wellness Week</h5>
+                        <p class="mb-3 small" style="color: #424242;">Discover our premium skincare and<br>wellness products for a healthier you.</p>
+                        <a href="{% url 'products:product_list' %}?category=skincare" class="btn btn-outline-primary btn-sm px-3">Explore Beauty</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Signup Section -->
+<section class="py-3 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h4 class="fw-bold mb-2">Stay Updated</h4>
+                <p class="text-muted mb-3">Subscribe to our newsletter for the latest deals and new arrivals</p>
+                <form class="d-flex justify-content-center gap-2">
+                    <input type="email" class="form-control form-control-sm" placeholder="Enter your email" style="max-width: 300px;">
+                    <button type="submit" class="btn btn-primary btn-sm px-3">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.product-card:hover {
+    transform: translateY(-3px);
+    transition: transform 0.3s ease;
+}
+
+/* Carousel Styles */
+.carousel-inner {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.carousel-item {
+    transition: transform 0.6s ease-in-out;
+}
+
+.carousel-indicators {
+    margin-bottom: -50px;
+    z-index: 10;
+}
+
+.carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.carousel-indicators button.active {
+    background-color: #fff;
+    border-color: #fff;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+    opacity: 0.8;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-size: 20px 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .carousel-content {
+        padding: 2rem !important;
+    }
+
+    .carousel-content .display-4 {
+        font-size: 2.5rem !important;
+    }
+
+    .carousel-image div[style*="font-size: 8rem"] {
+        font-size: 4rem !important;
+    }
+
+    .carousel-image div[style*="font-size: 6rem"] {
+        font-size: 3rem !important;
+    }
+
+    .carousel-image div[style*="font-size: 4rem"] {
+        font-size: 2rem !important;
+    }
+}
+</style>
+{% endblock %}
